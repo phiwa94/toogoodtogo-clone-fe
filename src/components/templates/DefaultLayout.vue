@@ -10,7 +10,17 @@
     </main>
 
     <footer class="border-t border-gray-300 px-4 py-3 text-center text-sm">
-      TooGoodToGo Clone
+      <p>TooGoodToGo Clone</p>
+
+      <!-- links that should be reachable from every page -->
+      <ul class="mt-1 flex justify-center gap-4">
+        <li>
+          <router-link to="/imprint" class="underline">Imprint</router-link>
+        </li>
+        <li>
+          <router-link to="/help" class="underline">Help</router-link>
+        </li>
+      </ul>
     </footer>
   </div>
 </template>
