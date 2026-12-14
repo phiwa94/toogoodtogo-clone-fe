@@ -64,7 +64,11 @@
       @blur="validateField('country')"
     />
 
-    <BaseButton type="submit">Register</BaseButton>
+    <!-- disabled while the data is sent, so it is not sent twice -->
+    <BaseButton type="submit" :disabled="isSending">
+      <span v-if="isSending">Sending...</span>
+      <span v-else>Register</span>
+    </BaseButton>
   </form>
 </template>
 
@@ -82,6 +86,13 @@ export default {
     BaseButton,
     FormInput,
     FormSelect,
+  },
+  props: {
+    // true while the parent waits for the backend
+    isSending: {
+      type: Boolean,
+      default: false,
+    },
   },
   emits: ["submit-register"],
   data() {

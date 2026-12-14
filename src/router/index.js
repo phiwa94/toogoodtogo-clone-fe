@@ -2,6 +2,8 @@ import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "../views/HomeView.vue";
 import RegisterView from "../views/RegisterView.vue";
 import LoginView from "../views/LoginView.vue";
+import HelpView from "../views/HelpView.vue";
+import ImprintView from "../views/ImprintView.vue";
 
 // url -> page
 const routes = [
@@ -19,6 +21,16 @@ const routes = [
     path: "/login",
     name: "login",
     component: LoginView,
+  },
+  {
+    path: "/help",
+    name: "help",
+    component: HelpView,
+  },
+  {
+    path: "/imprint",
+    name: "imprint",
+    component: ImprintView,
   },
 ];
 

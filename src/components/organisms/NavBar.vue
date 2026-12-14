@@ -19,6 +19,11 @@
           Login
         </router-link>
       </li>
+      <li>
+        <router-link to="/help" exact-active-class="underline">
+          Help
+        </router-link>
+      </li>
     </ul>
   </nav>
 </template>
