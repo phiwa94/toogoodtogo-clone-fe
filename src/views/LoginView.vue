@@ -2,14 +2,11 @@
   <div class="mx-auto max-w-md">
     <h1 class="mb-4 text-3xl font-bold">Log in</h1>
 
-    <p
-      v-if="successMessage !== ''"
-      class="mb-4 rounded border border-green-700 bg-green-50 p-3"
-    >
-      {{ successMessage }}
+    <p v-if="error" role="alert" class="mb-4 text-red-700">{{ error }}</p>
+    <p v-if="$route.query.registered === '1'" role="status" class="mb-4">
+      Account created. Log in to view your profile.
     </p>
-
-    <LoginForm @submit-login="handleLogin" />
+    <LoginForm :busy="busy" @submit-login="submit" />
 
     <p class="mt-4">
       No account yet?
@@ -20,26 +17,25 @@
   </div>
 </template>
 
-<script>
+<script setup>
+import { ref } from "vue";
+import { useRouter } from "vue-router";
 import LoginForm from "@/components/organisms/LoginForm.vue";
-
-// login page
-export default {
-  name: "LoginView",
-  components: {
-    LoginForm,
-  },
-  data() {
-    return {
-      successMessage: "",
-    };
-  },
-  methods: {
-    // called when the form is valid
-    handleLogin(formData) {
-      // TODO: send to backend and save the JWT
-      this.successMessage = "Welcome back, " + formData.emailOrUsername + "!";
-    },
-  },
-};
+import { login, errorMessage } from "@/services/account";
+const router = useRouter();
+const busy = ref(false);
+const error = ref("");
+async function submit(data) {
+  if (busy.value) return;
+  busy.value = true;
+  error.value = "";
+  try {
+    await login(data.email, data.password);
+    await router.replace({ name: "profile" });
+  } catch (cause) {
+    error.value = errorMessage(cause);
+  } finally {
+    busy.value = false;
+  }
+}
 </script>

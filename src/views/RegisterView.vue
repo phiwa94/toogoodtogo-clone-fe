@@ -2,14 +2,8 @@
   <div class="mx-auto max-w-md">
     <h1 class="mb-4 text-3xl font-bold">Create an account</h1>
 
-    <p
-      v-if="successMessage !== ''"
-      class="mb-4 rounded border border-green-700 bg-green-50 p-3"
-    >
-      {{ successMessage }}
-    </p>
-
-    <RegisterForm @submit-register="handleRegister" />
+    <p v-if="error" role="alert" class="mb-4 text-red-700">{{ error }}</p>
+    <AccountForm :busy="busy" @submit-register="submit" />
 
     <p class="mt-4">
       Already have an account?
@@ -20,27 +14,25 @@
   </div>
 </template>
 
-<script>
-import RegisterForm from "@/components/organisms/RegisterForm.vue";
-
-// register page
-export default {
-  name: "RegisterView",
-  components: {
-    RegisterForm,
-  },
-  data() {
-    return {
-      successMessage: "",
-    };
-  },
-  methods: {
-    // called when the form is valid
-    handleRegister(formData) {
-      // TODO: send to backend
-      this.successMessage =
-        "Thanks, " + formData.username + "! Your account has been created.";
-    },
-  },
-};
+<script setup>
+import { ref } from "vue";
+import { useRouter } from "vue-router";
+import AccountForm from "@/components/organisms/AccountForm.vue";
+import { register, errorMessage } from "@/services/account";
+const router = useRouter();
+const busy = ref(false);
+const error = ref("");
+async function submit(data) {
+  if (busy.value) return;
+  busy.value = true;
+  error.value = "";
+  try {
+    await register(data);
+    await router.replace({ name: "login", query: { registered: "1" } });
+  } catch (cause) {
+    error.value = errorMessage(cause);
+  } finally {
+    busy.value = false;
+  }
+}
 </script>

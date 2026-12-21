@@ -9,23 +9,31 @@
       <li>
         <router-link to="/" exact-active-class="underline">Home</router-link>
       </li>
-      <li>
+      <li v-if="!session">
         <router-link to="/register" exact-active-class="underline">
           Register
         </router-link>
       </li>
-      <li>
+      <li v-if="!session">
         <router-link to="/login" exact-active-class="underline">
           Login
         </router-link>
       </li>
+      <li v-if="session">
+        <router-link to="/profile" exact-active-class="underline"
+          >My profile</router-link
+        >
+      </li>
+      <li v-if="session?.role === 'ROLE_ADMIN'">
+        <router-link to="/users" exact-active-class="underline"
+          >Users</router-link
+        >
+      </li>
+      <li v-if="session"><button @click="logout">Log out</button></li>
     </ul>
   </nav>
 </template>
 
-<script>
-// navigation bar, shown on every page
-export default {
-  name: "NavBar",
-};
+<script setup>
+import { session, logout } from "@/services/account";
 </script>

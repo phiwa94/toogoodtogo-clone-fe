@@ -2,11 +2,12 @@
   <!-- novalidate: we check the input with yup -->
   <form novalidate @submit.prevent="submitForm">
     <FormInput
-      id="emailOrUsername"
-      v-model="form.emailOrUsername"
-      label="Email or username"
-      :error="errors.emailOrUsername"
-      @blur="validateField('emailOrUsername')"
+      id="email"
+      v-model="form.email"
+      type="email"
+      label="Email"
+      :error="errors.email"
+      @blur="validateField('email')"
     />
 
     <FormInput
@@ -18,7 +19,7 @@
       @blur="validateField('password')"
     />
 
-    <BaseButton type="submit">Log in</BaseButton>
+    <BaseButton :disabled="busy" type="submit">Log in</BaseButton>
   </form>
 </template>
 
@@ -34,16 +35,17 @@ export default {
     BaseButton,
     FormInput,
   },
+  props: { busy: Boolean },
   emits: ["submit-login"],
   data() {
     return {
       form: {
-        emailOrUsername: "",
+        email: "",
         password: "",
       },
       // error message per field, empty = no error
       errors: {
-        emailOrUsername: "",
+        email: "",
         password: "",
       },
     };
@@ -67,8 +69,8 @@ export default {
       // abortEarly: false -> get the errors of all fields, not just the first one
       loginSchema
         .validate(this.form, { abortEarly: false })
-        .then(() => {
-          this.$emit("submit-login", this.form);
+        .then((values) => {
+          this.$emit("submit-login", values);
         })
         .catch((error) => {
           // error.inner = list of all errors
