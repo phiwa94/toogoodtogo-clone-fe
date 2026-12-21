@@ -30,6 +30,11 @@
         >
       </li>
       <li v-if="session"><button @click="logout">Log out</button></li>
+      <li>
+        <router-link to="/help" exact-active-class="underline">
+          Help
+        </router-link>
+      </li>
     </ul>
   </nav>
 </template>

@@ -11,7 +11,7 @@
         :error="errors[field.key]"
         @blur="validateField(field.key)"
       />
-      <BaseButton type="submit">{{ submitLabel }}</BaseButton>
+      <BaseButton :disabled="busy" type="submit">{{ submitLabel }}</BaseButton>
     </fieldset>
   </form>
 </template>

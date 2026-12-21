@@ -18,10 +18,11 @@
 </template>
 
 <script setup>
+import errorMessage from "@/utils/errorMessages";
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import LoginForm from "@/components/organisms/LoginForm.vue";
-import { login, errorMessage } from "@/services/account";
+import { login } from "@/services/account";
 const router = useRouter();
 const busy = ref(false);
 const error = ref("");

@@ -13,8 +13,9 @@
   </section>
 </template>
 <script setup>
+import errorMessage from "@/utils/errorMessages";
 import { ref, onMounted } from "vue";
-import { accountRequest, errorMessage } from "@/services/account";
+import { accountRequest } from "@/services/account";
 const users = ref(null);
 const error = ref("");
 onMounted(async () => {

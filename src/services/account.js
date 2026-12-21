@@ -1,9 +1,6 @@
-import axios from "axios";
+import api from "./api";
 import { shallowRef } from "vue";
 
-const api = axios.create({
-  baseURL: process.env.VUE_APP_API_BASE_URL || "/api",
-});
 const key = "tgtg.session";
 export const session = shallowRef(null);
 let expiryTimer;
@@ -40,10 +37,6 @@ export async function login(email, password) {
   startSession(data.token);
 }
 
-export function register(body) {
-  return api.post("/users", body);
-}
-
 export async function accountRequest(method, path, body) {
   const token = session.value?.token;
   if (!token) throw new Error("Please log in again.");
@@ -60,17 +53,4 @@ export async function accountRequest(method, path, body) {
       logout();
     throw error;
   }
-}
-
-export function errorMessage(error) {
-  const messages = {
-    400: "Check the details you entered.",
-    401: "Check your email and password and log in again.",
-    403: "You do not have permission for this action.",
-    404: "This account could not be found.",
-    409: "This email address is already in use.",
-  };
-  return (
-    messages[error.response?.status] || "The request failed. Please try again."
-  );
 }

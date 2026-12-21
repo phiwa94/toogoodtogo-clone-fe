@@ -46,16 +46,12 @@
   </section>
 </template>
 <script setup>
+import errorMessage from "@/utils/errorMessages";
 import { ref, onMounted } from "vue";
 
 import BaseButton from "@/components/atoms/BaseButton.vue";
 import AccountForm from "@/components/organisms/AccountForm.vue";
-import {
-  accountRequest,
-  errorMessage,
-  logout,
-  session,
-} from "@/services/account";
+import { accountRequest, logout, session } from "@/services/account";
 
 const path = "/users/" + encodeURIComponent(session.value.userId);
 const profile = ref(null);

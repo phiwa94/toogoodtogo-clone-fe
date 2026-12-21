@@ -1,7 +1,14 @@
 <template>
+  <!-- grey and not clickable while disabled -->
   <button
     :type="type"
-    class="rounded bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800"
+    :disabled="disabled"
+    class="rounded px-4 py-2 font-semibold text-white"
+    :class="
+      disabled
+        ? 'cursor-not-allowed bg-gray-500'
+        : 'bg-green-700 hover:bg-green-800'
+    "
   >
     <!-- button text -->
     <slot />
@@ -17,6 +24,11 @@ export default {
     type: {
       type: String,
       default: "button",
+    },
+    // true = button can not be clicked (e.g. while sending a form)
+    disabled: {
+      type: Boolean,
+      default: false,
     },
   },
 };
