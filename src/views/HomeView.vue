@@ -8,6 +8,7 @@
         store.
       </p>
       <router-link
+        v-if="!session"
         to="/register"
         class="inline-block rounded bg-green-700 px-4 py-2 font-semibold text-white hover:bg-green-800"
       >
@@ -20,6 +21,7 @@
 </template>
 
 <script>
+import { session } from "@/services/account";
 import OfferList from "@/components/organisms/OfferList.vue";
 import offers from "@/data/offers.js";
 
@@ -28,6 +30,9 @@ export default {
   name: "HomeView",
   components: {
     OfferList,
+  },
+  setup() {
+    return { session };
   },
   data() {
     return {

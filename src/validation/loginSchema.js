@@ -2,10 +2,11 @@ import * as yup from "yup";
 
 // rules for the login form
 const loginSchema = yup.object({
-  emailOrUsername: yup
+  email: yup
     .string()
     .trim()
-    .required("Please enter your email address or username."),
+    .email("Please enter a valid email address.")
+    .required("Please enter your email address."),
 
   password: yup.string().required("Please enter your password."),
 });

@@ -12,13 +12,13 @@ function getErrorMessage(error) {
   if (status === 400) {
     return "Some of your data is not valid. Please check your input.";
   } else if (status === 401) {
-    return "Please log in first.";
+    return "Check your email and password and log in again.";
   } else if (status === 403) {
     return "You are not allowed to do this.";
   } else if (status === 404) {
     return "The requested data was not found.";
   } else if (status === 409) {
-    return "This email address or username is already taken.";
+    return "This email address is already in use.";
   } else if (status >= 500) {
     return "There is a problem with the server. Please try again later.";
   } else {

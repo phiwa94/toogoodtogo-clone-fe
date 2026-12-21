@@ -34,7 +34,7 @@ export default {
         {
           question: "How do I register?",
           answer:
-            "Click on 'Register' in the navigation bar and fill out the form. After that you can log in with your email address or your username.",
+            "Click on 'Register' in the navigation bar and fill out the form. After that you can log in with your email address.",
         },
         {
           question: "What are the password rules?",
